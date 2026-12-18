@@ -1,0 +1,20 @@
+{
+  "name": "azure-sql-connectivity-monitor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Live connectivity dashboard for an existing Azure SQL Managed Instance and linked VM SQL Server.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check config/database.js && node --check routes/api.js && node --check public/script.js && node --check test/api.test.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mssql": "^12.8.9"
+  }
+}

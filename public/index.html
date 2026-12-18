@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Azure SQL Connectivity Monitor</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">DB</div>
+      <div>
+        <p class="eyebrow">OPERATIONS</p>
+        <h1>Connectivity Monitor</h1>
+      </div>
+    </div>
+    <div class="header-meta">
+      <span id="app-live-indicator" class="live-indicator" aria-hidden="true"></span>
+      <span id="last-updated">Waiting for live status…</span>
+      <button id="theme-button" class="button theme-button" type="button" aria-pressed="false">Dark mode</button>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">DATABASE OVERVIEW</p>
+        <h2 id="page-title">System health</h2>
+        <p class="subtitle">Live application and SQL target connectivity.</p>
+      </div>
+      <div class="action-row">
+        <button id="test-cloud-button" class="button dashboard-action" type="button">Test Azure MI</button>
+        <button id="test-vm-button" class="button dashboard-action" type="button">Test Ubuntu VM</button>
+        <button id="test-both-button" class="button dashboard-action" type="button">Test Both Databases</button>
+        <button id="refresh-button" class="button dashboard-action" type="button">
+          <span aria-hidden="true">↻</span> Refresh
+        </button>
+      </div>
+    </section>
+
+    <section class="status-grid" aria-label="Connection status">
+      <article class="status-card">
+        <div class="card-heading">
+          <span class="card-icon app-icon" aria-hidden="true">⌘</span>
+          <span class="eyebrow">APPLICATION</span>
+        </div>
+        <div class="status-line">
+          <span id="app-indicator" class="status-dot pending" aria-hidden="true"></span>
+          <h3 id="app-status">Checking</h3>
+        </div>
+        <p id="app-detail" class="card-detail">Verifying API availability</p>
+      </article>
+      <article class="status-card">
+        <div class="card-heading">
+          <span class="card-icon cloud-icon" aria-hidden="true">☁</span>
+          <span class="eyebrow">MANAGED INSTANCE</span>
+        </div>
+        <div class="status-line">
+          <span id="cloud-indicator" class="status-dot pending" aria-hidden="true"></span>
+          <h3 id="cloud-status">Checking</h3>
+        </div>
+        <p id="cloud-detail" class="card-detail">Waiting for database check</p>
+      </article>
+      <article class="status-card">
+        <div class="card-heading">
+          <span class="card-icon vm-icon" aria-hidden="true">▦</span>
+          <span class="eyebrow">VM SQL · LINKED SERVER</span>
+        </div>
+        <div class="status-line">
+          <span id="vm-indicator" class="status-dot pending" aria-hidden="true"></span>
+          <h3 id="vm-status">Checking</h3>
+        </div>
+        <p id="vm-detail" class="card-detail">Waiting for database check</p>
+      </article>
+    </section>
+
+    <section class="metrics-grid" aria-label="API request metrics">
+      <article class="metric-card">
+        <p class="eyebrow">API HITS</p>
+        <p id="api-hits" class="metric-value">0</p>
+        <p class="metric-caption">This dashboard session</p>
+      </article>
+      <article class="metric-card">
+        <p class="eyebrow">SUCCESSFUL REQUESTS</p>
+        <p id="api-successes" class="metric-value success-value">0</p>
+        <p class="metric-caption">Successful API responses</p>
+      </article>
+      <article class="metric-card">
+        <p class="eyebrow">FAILED REQUESTS</p>
+        <p id="api-failures" class="metric-value failure-value">0</p>
+        <p class="metric-caption">Failed API responses</p>
+      </article>
+    </section>
+
+    <section class="auto-check" aria-label="Automatic health checks">
+      <label>
+        <input id="auto-check-toggle" type="checkbox">
+        Automatically check API and databases every 30 seconds
+      </label>
+      <span id="auto-check-state">Automatic checks are off</span>
+    </section>
+
+    <section class="employees-section" aria-labelledby="employees-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">LIVE DATA</p>
+          <h2 id="employees-title">Employees</h2>
+          <p class="subtitle">Records returned by the configured SQL sources.</p>
+        </div>
+        <span id="employee-count" class="count-badge">— records</span>
+      </div>
+      <div id="employee-message" class="message" role="status" aria-live="polite">
+        <span class="loading-spinner" aria-hidden="true"></span>
+        <span>Loading live employee records…</span>
+      </div>
+      <div id="table-wrap" class="table-wrap" hidden>
+        <table>
+          <caption class="sr-only">Live employee records from Managed Instance and VM SQL</caption>
+          <thead id="employee-head"></thead>
+          <tbody id="employee-body"></tbody>
+        </table>
+      </div>
+      <p class="data-note">Employee data is fetched live. No sample records are displayed.</p>
+    </section>
+    <section class="logs-section" aria-labelledby="logs-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ACTIVITY</p>
+          <h2 id="logs-title">Request log</h2>
+          <p class="subtitle">Timestamped API calls and measured durations for this page session.</p>
+        </div>
+      </div>
+      <div id="request-log-empty" class="message empty">No API requests yet.</div>
+      <div id="request-log-wrap" class="table-wrap" hidden>
+        <table>
+          <caption class="sr-only">Recent API request activity</caption>
+          <thead>
+            <tr><th scope="col">Time</th><th scope="col">Request</th><th scope="col">Result</th><th scope="col">Duration</th></tr>
+          </thead>
+          <tbody id="request-log-body"></tbody>
+        </table>
+      </div>
+    </section>
+    <footer>
+      <span>Azure SQL Connectivity Monitor</span>
+      <span>Database reachability depends on the application network environment.</span>
+    </footer>
+  </main>
+</body>
+</html>
